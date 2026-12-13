@@ -1,0 +1,578 @@
+{
+  "site": {
+    "nom": "EmbercastMinis",
+    "url_base": "https://embercastminis.github.io",
+    "slogan_court": "Figurines résine pour vos tables de jeu",
+    "email": "embercastminis@gmail.com",
+    "etsy": "",
+    "boutique_partenaire": {
+      "nom": "",
+      "ville": "Villefranche-de-Rouergue (Aveyron)",
+      "lien": ""
+    },
+    "mentions": {
+      "editeur": "Maxence Alard EI — EmbercastMinis, micro-entreprise",
+      "siret": "132 310 491 00015",
+      "adresse": "261 route d'Ols, 12260 Villeneuve, France",
+      "hebergeur": "GitHub, Inc. — 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis"
+    }
+  },
+  "gammes": {
+    "simple": {
+      "label": "Simple",
+      "prix": 8,
+      "desc": "Taille moyenne ou plus petite, sculpture épurée."
+    },
+    "detaillee": {
+      "label": "Détaillée",
+      "prix": 10,
+      "desc": "Taille moyenne ou plus petite, détails fins et décor riche."
+    },
+    "grosse-simple": {
+      "label": "Grosse simple",
+      "prix": 13,
+      "desc": "Grande taille (socle 50 mm), sculpture épurée."
+    },
+    "grosse-detaillee": {
+      "label": "Grosse détaillée",
+      "prix": 15,
+      "desc": "Grande taille (socle 50 mm), détails fins et décor riche."
+    },
+    "tres-grosse-simple": {
+      "label": "Très grosse simple",
+      "prix": 23,
+      "desc": "Très grande taille (socle 75 mm), sculpture épurée."
+    },
+    "tres-grosse-detaillee": {
+      "label": "Très grosse détaillée",
+      "prix": 25,
+      "desc": "Très grande taille (socle 75 mm), détails fins et décor riche."
+    }
+  },
+  "tailles": {
+    "TP": {
+      "label": "Très petite",
+      "socle": "25 mm"
+    },
+    "P": {
+      "label": "Petite",
+      "socle": "25 mm"
+    },
+    "M": {
+      "label": "Moyenne",
+      "socle": "25 mm"
+    },
+    "G": {
+      "label": "Grande",
+      "socle": "50 mm"
+    },
+    "TG": {
+      "label": "Très grande",
+      "socle": "75 mm"
+    },
+    "Gig": {
+      "label": "Gigantesque",
+      "socle": "100 mm"
+    }
+  },
+  "figurines": [
+    {
+      "slug": "aeliandor",
+      "nom": "Aeliandor",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 41,3 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/aeliandor.webp",
+      "video": "videos/aeliandor.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "catalogue": "sur-mesure",
+      "prix": 13
+    },
+    {
+      "slug": "courte-pointe",
+      "nom": "Courte-Pointe",
+      "gamme": "detaillee",
+      "taille": "P",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 28,6 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/courte-pointe.webp",
+      "video": "videos/courte-pointe.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "catalogue": "sur-mesure",
+      "prix": 13
+    },
+    {
+      "slug": "demon-arcaniste",
+      "nom": "Démon arcaniste",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 40,6 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/demon-arcaniste.webp",
+      "video": "videos/demon-arcaniste.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "hermyn",
+      "nom": "Hermyn",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 40,8 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/hermyn.webp",
+      "video": "videos/hermyn.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "catalogue": "sur-mesure",
+      "prix": 13
+    },
+    {
+      "slug": "kira",
+      "nom": "Kira",
+      "gamme": "detaillee",
+      "taille": "P",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 27,6 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/kira.webp",
+      "video": "videos/kira.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "catalogue": "sur-mesure",
+      "prix": 13
+    },
+    {
+      "slug": "quarkin",
+      "nom": "Quarkin",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 41,4 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/quarkin.webp",
+      "video": "videos/quarkin.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "catalogue": "sur-mesure",
+      "prix": 13
+    },
+    {
+      "slug": "roublarde-halfeline",
+      "nom": "Roublarde halfeline",
+      "gamme": "detaillee",
+      "taille": "P",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 29,7 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/roublarde-halfeline.webp",
+      "video": "videos/roublarde-halfeline.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "shaman-gobelin",
+      "nom": "Shaman gobelin",
+      "gamme": "detaillee",
+      "taille": "P",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 27,7 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/shaman-gobelin.webp",
+      "video": "videos/shaman-gobelin.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "shaman-gobelin-simple",
+      "nom": "Shaman gobelin",
+      "gamme": "simple",
+      "taille": "P",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 27,6 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/shaman-gobelin-simple.webp",
+      "video": "videos/shaman-gobelin-simple.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "artificiere-gnome",
+      "nom": "Artificière gnome",
+      "gamme": "detaillee",
+      "taille": "P",
+      "forme_socle": "rond",
+      "pack": "Starter pack 2",
+      "description": "Hauteur 32,4 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/artificiere-gnome.webp",
+      "video": "videos/artificiere-gnome.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "prix": 8
+    },
+    {
+      "slug": "barbare-nain",
+      "nom": "Barbare nain",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "Starter pack 2",
+      "description": "Hauteur 36,0 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/barbare-nain.webp",
+      "video": "videos/barbare-nain.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "prix": 8
+    },
+    {
+      "slug": "demi-elfe-druide",
+      "nom": "Demi-elfe druide",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "Starter pack 2",
+      "description": "Hauteur 41,2 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/demi-elfe-druide.webp",
+      "video": "videos/demi-elfe-druide.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "prix": 8
+    },
+    {
+      "slug": "guerrier-nain",
+      "nom": "Guerrier nain",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "Starter pack 1",
+      "description": "Hauteur 40,4 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/guerrier-nain.webp",
+      "video": "videos/guerrier-nain.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "prix": 8
+    },
+    {
+      "slug": "halfeline-roublarde",
+      "nom": "Halfeline roublarde",
+      "gamme": "detaillee",
+      "taille": "P",
+      "forme_socle": "rond",
+      "pack": "Starter pack 1",
+      "description": "Hauteur 32,4 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/halfeline-roublarde.webp",
+      "video": "videos/halfeline-roublarde.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "prix": 8
+    },
+    {
+      "slug": "moine-demi-orc",
+      "nom": "Moine demi-orc",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "Starter pack 2",
+      "description": "Hauteur 39,6 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/moine-demi-orc.webp",
+      "video": "videos/moine-demi-orc.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "prix": 8
+    },
+    {
+      "slug": "occultiste-tieffeline",
+      "nom": "Occultiste tieffeline",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "Starter pack 2",
+      "description": "Hauteur 40,9 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/occultiste-tieffeline.webp",
+      "video": "videos/occultiste-tieffeline.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "prix": 8
+    },
+    {
+      "slug": "elfe-rodeuse",
+      "nom": "Elfe rôdeuse",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "Starter pack 1",
+      "description": "Hauteur 41,6 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/elfe-rodeuse.webp",
+      "video": "videos/elfe-rodeuse.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "prix": 8
+    },
+    {
+      "slug": "stoik",
+      "nom": "Stoïk",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 32,3 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/stoik.webp",
+      "video": "videos/stoik.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false,
+      "catalogue": "sur-mesure",
+      "prix": 13
+    },
+    {
+      "slug": "troll",
+      "nom": "Troll",
+      "gamme": "grosse-detaillee",
+      "taille": "G",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 57,9 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/troll.webp",
+      "video": "videos/troll.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "ancien-sylvain",
+      "nom": "Ancien sylvain",
+      "gamme": "tres-grosse-detaillee",
+      "taille": "TG",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 74,1 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/ancien-sylvain.webp",
+      "video": "videos/ancien-sylvain.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "barde-halfelin",
+      "nom": "Barde halfelin",
+      "gamme": "detaillee",
+      "taille": "P",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 29,7 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/barde-halfelin.webp",
+      "video": "videos/barde-halfelin.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "goule",
+      "nom": "Goule",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 31,8 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/goule.webp",
+      "video": "videos/goule.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "loup-garou",
+      "nom": "Loup-garou",
+      "gamme": "grosse-detaillee",
+      "taille": "G",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 57,6 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/loup-garou.webp",
+      "video": "videos/loup-garou.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "necromancienne",
+      "nom": "Nécromancienne",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 40,9 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/necromancienne.webp",
+      "video": "videos/necromancienne.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "ogre",
+      "nom": "Ogre",
+      "gamme": "grosse-detaillee",
+      "taille": "G",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 57,9 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/ogre.webp",
+      "video": "videos/ogre.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "orc-barbare",
+      "nom": "Orc barbare",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 38,5 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/orc-barbare.webp",
+      "video": "videos/orc-barbare.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "squelette",
+      "nom": "Squelette",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "",
+      "description": "Hauteur 41,4 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/squelette.webp",
+      "video": "videos/squelette.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": false
+    },
+    {
+      "slug": "magicien-humain",
+      "nom": "Magicien humain",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "Starter pack 1",
+      "description": "Hauteur 41,0 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/magicien-humain.webp",
+      "video": "videos/magicien-humain.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": true,
+      "prix": 8
+    },
+    {
+      "slug": "paladin-humain",
+      "nom": "Paladin humain",
+      "gamme": "detaillee",
+      "taille": "M",
+      "forme_socle": "rond",
+      "pack": "Starter pack 1",
+      "description": "Hauteur 41,0 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
+      "image": "img/paladin-humain.webp",
+      "video": "videos/paladin-humain.mp4",
+      "youtube": "",
+      "variante_geante": false,
+      "nouveau": true,
+      "prix": 8
+    }
+  ],
+  "packs": {
+    "Starter pack 1": {
+      "prix": 25,
+      "nb": 5,
+      "a_venir": []
+    },
+    "Starter pack 2": {
+      "prix": 25,
+      "nb": 5,
+      "a_venir": []
+    }
+  },
+  "livraison": {
+    "note": "Envoi en petit carton. Tarifs Mondial Relay et Colissimo 2026, depuis la France métropolitaine. Poids estimés, carton et calage compris.",
+    "poids_g": {
+      "emballage": 80,
+      "25 mm": 20,
+      "50 mm": 70,
+      "75 mm": 180
+    },
+    "options": [
+      {
+        "nom": "Mondial Relay — point relais",
+        "detail": "En point relais ou locker, 3 à 5 jours ouvrés.",
+        "grille": [
+          [
+            500,
+            4.15
+          ],
+          [
+            1000,
+            5.99
+          ],
+          [
+            2000,
+            7.99
+          ]
+        ]
+      },
+      {
+        "nom": "Colissimo — domicile",
+        "detail": "Livré chez vous, 48 h en général.",
+        "grille": [
+          [
+            250,
+            5.49
+          ],
+          [
+            500,
+            7.59
+          ],
+          [
+            1000,
+            9.59
+          ]
+        ]
+      },
+      {
+        "nom": "Remise en main propre",
+        "detail": "En Aveyron ou sur un salon, sur rendez-vous.",
+        "grille": [
+          [
+            100000,
+            0
+          ]
+        ]
+      }
+    ],
+    "offerte_des": null
+  }
+}
