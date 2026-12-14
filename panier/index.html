@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Panier — EmbercastMinis</title>
+<meta name="claude:search" content="Site vitrine d'une petite boutique de figurines en résine imprimées en 3D pour jeux de rôle et wargames. On y parcourt le catalogue, on filtre par gamme, taille et pack, et chaque figurine a sa page avec vidéo 3D. Thème sombre de forge, prune et braise.">
+<meta name="description" content="Votre panier EmbercastMinis : figurines, montage, livraison et envoi de la commande.">
+<meta property="og:title" content="Panier — EmbercastMinis"><meta property="og:description" content="Votre panier EmbercastMinis : figurines, montage, livraison et envoi de la commande.">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../assets/style.css"><meta name="robots" content="noindex">
+<script src="../assets/panier.js" defer></script>
+<style>.nav-panier{font-weight:800;color:var(--ember2)!important;white-space:nowrap}
+.ajout{margin-top:22px;display:grid;gap:14px}
+.ajout fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0;display:grid;gap:8px}
+.ajout legend{font-weight:800;padding:0 6px}
+.ajout fieldset label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.ajout input[type=radio]{width:20px;height:20px;accent-color:#c81e14}
+.ajout .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ajout .row label{display:flex;gap:10px;align-items:center;font-weight:700}
+.ajout input[type=number]{width:76px;min-height:46px;font:inherit;font-size:16px;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.ajoute{margin:0;font-weight:700;color:var(--ember2)}</style>
+</head><body>
+<header class="top"><div class="wrap">
+<a class="logo" href="../index.html"><img src="../assets/logo.png" alt="EmbercastMinis" width="164" height="40"></a>
+<nav aria-label="Principale"><a href="../index.html#catalogue">Catalogue</a><a href="../index.html#packs">Packs</a>
+<a href="../index.html#tarifs">Tarifs</a><a href="../index.html#sur-mesure">Sur-mesure</a><a href="../index.html#realisations">Réalisations</a>
+<a href="../index.html#livraison">Livraison</a><a href="../index.html#acheter">Où acheter</a><a href="../index.html#contact">Contact</a>
+<a class="nav-panier" href="../panier/index.html">Panier<span data-nb-panier></span></a></nav>
+</div></header>
+<style>
+.pan .wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(40px,6vw,80px)}
+@media(max-width:860px){.pan .wrap{grid-template-columns:1fr}}
+.bloc{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}
+.bloc h2{font-size:22px;margin-bottom:14px}
+.ligne{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.ligne:last-child{border-bottom:0}
+.ligne .vig{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--bg2);display:grid;place-items:center;font-family:Cinzel,serif;font-size:24px;color:var(--ember2)}
+.ligne .vig img{width:100%;height:100%;object-fit:cover}
+.ligne a.nom{font-weight:800;color:var(--ink);text-decoration:none}.ligne a.nom:hover{text-decoration:underline}
+.ligne .sous{display:block;font-size:14px;color:var(--soft)}
+.ligne select{min-height:40px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-top:6px;max-width:100%}
+.qte{display:flex;align-items:center;gap:6px;margin-top:6px}
+.qte button,.suppr{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.suppr{padding:0 12px;font-weight:700;font-size:14px}
+.qte output{min-width:28px;text-align:center;font-weight:800}
+.ligne .px{font-weight:800;font-size:18px;text-align:right}
+.livs{display:grid;gap:10px}
+.liv{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}
+.liv input{width:20px;height:20px;accent-color:#c81e14}
+.liv .d{grid-column:2/4;font-size:14px;color:var(--soft)}
+.liv .p{font-weight:800;color:var(--ember2)}
+.liv.off{opacity:.45;cursor:not-allowed}
+.champs{display:grid;gap:12px}
+.champs label{display:grid;gap:6px;font-weight:700}
+.champs input,.champs textarea{min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.champs textarea{min-height:90px}
+.aide{font-size:14px;color:var(--soft);font-weight:400;margin:0}
+#Zone_Widget{margin-top:8px}
+.recap{position:sticky;top:20px}
+.recap dl{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0 0 16px}
+.recap dt{color:var(--soft)}.recap dd{margin:0;font-weight:800;text-align:right}
+.recap .tot{font-family:Cinzel,serif;font-size:28px;color:var(--ember2)}
+.recap .btn{width:100%;justify-content:center;margin-top:10px}
+.err{color:var(--ember2);font-weight:700;margin:10px 0 0}
+.seuil{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-weight:700;font-size:15px}
+.vide{text-align:center;padding:30px 10px}
+[hidden]{display:none!important}
+</style>
+<main><section class="pan" style="padding:0"><div class="wrap">
+<div>
+<h1>Votre panier</h1>
+<div class="bloc" id="bloc-articles"><div id="articles"></div>
+<div class="vide" id="vide" hidden><p>Votre panier est vide.</p><a class="btn" href="../index.html#catalogue">Voir le catalogue</a></div></div>
+
+<div id="suite">
+<div class="bloc"><h2>Livraison</h2>
+<p class="aide" id="poids" style="margin-bottom:12px"></p>
+<div class="livs" id="livs" role="radiogroup" aria-label="Mode de livraison"></div>
+<div class="champs" id="mr" hidden style="margin-top:14px">
+<div id="Zone_Widget"></div>
+<label for="mr-pt">Point relais choisi
+<input id="mr-pt" autocomplete="off" placeholder="Nom, adresse ou numéro du point relais"></label>
+<p class="aide" id="mr-aide">Indiquez le point relais Mondial Relay le plus pratique pour vous (son nom et sa ville suffisent). Vous le trouvez sur le site de Mondial Relay, rubrique « trouver un point relais ».</p>
+</div>
+</div>
+
+<div class="bloc"><h2>Vos coordonnées</h2>
+<div class="champs">
+<label for="c-nom">Nom et prénom<input id="c-nom" autocomplete="name"></label>
+<label for="c-adr" id="l-adr">Adresse de livraison<textarea id="c-adr" autocomplete="street-address"></textarea></label>
+<label for="c-cp">Code postal et ville<input id="c-cp" autocomplete="postal-code"></label>
+<label for="c-tel">Téléphone (pour le transporteur)<input id="c-tel" type="tel" autocomplete="tel"></label>
+<label for="c-msg">Message (facultatif)<textarea id="c-msg" placeholder="Une précision, une date de remise en main propre…"></textarea></label>
+</div></div>
+</div>
+</div>
+
+<aside class="bloc recap" id="recap" aria-label="Récapitulatif">
+<h2>Récapitulatif</h2>
+<dl><dt>Articles</dt><dd id="r-art">0,00 €</dd><dt>Livraison</dt><dd id="r-liv">—</dd><dt>Total</dt><dd class="tot" id="r-tot">0,00 €</dd></dl>
+<p class="seuil" id="seuil" role="status" hidden></p>
+<p class="aide">TTC, TVA non applicable, art. 293 B du CGI.</p>
+<button class="btn" type="button" id="envoyer">Envoyer ma commande par e-mail</button>
+<button class="btn ghost" type="button" id="copier">Copier le récapitulatif</button>
+<p class="err" id="err" role="alert" hidden></p>
+<p class="aide" style="margin-top:14px">Votre messagerie s'ouvre avec la commande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'ouvre, copiez le récapitulatif et envoyez-le à <a href="mailto:embercastminis@gmail.com">embercastminis@gmail.com</a>. Vous recevez en retour la facture avec le lien de paiement. La commande part à réception du paiement.</p>
+<button class="btn ghost" type="button" id="vider" style="margin-top:6px">Vider le panier</button>
+</aside>
+</div></section></main>
+<footer class="foot"><div class="wrap">
+<div><h3>EmbercastMinis</h3><p>Figurines résine pour vos tables de jeu. Conçues et imprimées en Aveyron.</p></div>
+<div><h3>Contact</h3><p><a href="mailto:embercastminis@gmail.com">embercastminis@gmail.com</a></p></div>
+<div><h3>Infos</h3><p><a href="../mentions-legales.html">Mentions légales</a><br>TVA non applicable, art. 293 B du CGI.</p></div>
+<small>© EmbercastMinis — figurines vendues brutes, non peintes.</small>
+</div></footer>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const CAT={"f:aeliandor": {"nom": "Aeliandor", "prix": 13, "socles": ["25 mm"], "url": "figurines/aeliandor/index.html", "img": "img/aeliandor.webp"}, "f:courte-pointe": {"nom": "Courte-Pointe", "prix": 13, "socles": ["25 mm"], "url": "figurines/courte-pointe/index.html", "img": "img/courte-pointe.webp"}, "f:demon-arcaniste": {"nom": "Démon arcaniste", "prix": 10, "socles": ["25 mm"], "url": "figurines/demon-arcaniste/index.html", "img": "img/demon-arcaniste.webp"}, "f:hermyn": {"nom": "Hermyn", "prix": 13, "socles": ["25 mm"], "url": "figurines/hermyn/index.html", "img": "img/hermyn.webp"}, "f:kira": {"nom": "Kira", "prix": 13, "socles": ["25 mm"], "url": "figurines/kira/index.html", "img": "img/kira.webp"}, "f:quarkin": {"nom": "Quarkin", "prix": 13, "socles": ["25 mm"], "url": "figurines/quarkin/index.html", "img": "img/quarkin.webp"}, "f:shaman-gobelin": {"nom": "Shaman gobelin", "prix": 10, "socles": ["25 mm"], "url": "figurines/shaman-gobelin/index.html", "img": "img/shaman-gobelin.webp"}, "f:shaman-gobelin-simple": {"nom": "Shaman gobelin", "prix": 8, "socles": ["25 mm"], "url": "figurines/shaman-gobelin-simple/index.html", "img": "img/shaman-gobelin-simple.webp"}, "f:artificiere-gnome": {"nom": "Artificière gnome", "prix": 8, "socles": ["25 mm"], "url": "figurines/artificiere-gnome/index.html", "img": "img/artificiere-gnome.webp"}, "f:barbare-nain": {"nom": "Barbare nain", "prix": 8, "socles": ["25 mm"], "url": "figurines/barbare-nain/index.html", "img": "img/barbare-nain.webp"}, "f:demi-elfe-druide": {"nom": "Demi-elfe druide", "prix": 8, "socles": ["25 mm"], "url": "figurines/demi-elfe-druide/index.html", "img": "img/demi-elfe-druide.webp"}, "f:guerrier-nain": {"nom": "Guerrier nain", "prix": 8, "socles": ["25 mm"], "url": "figurines/guerrier-nain/index.html", "img": "img/guerrier-nain.webp"}, "f:halfeline-roublarde": {"nom": "Halfeline roublarde", "prix": 8, "socles": ["25 mm"], "url": "figurines/halfeline-roublarde/index.html", "img": "img/halfeline-roublarde.webp"}, "f:moine-demi-orc": {"nom": "Moine demi-orc", "prix": 8, "socles": ["25 mm"], "url": "figurines/moine-demi-orc/index.html", "img": "img/moine-demi-orc.webp"}, "f:occultiste-tieffeline": {"nom": "Occultiste tieffeline", "prix": 8, "socles": ["25 mm"], "url": "figurines/occultiste-tieffeline/index.html", "img": "img/occultiste-tieffeline.webp"}, "f:elfe-rodeuse": {"nom": "Elfe rôdeuse", "prix": 8, "socles": ["25 mm"], "url": "figurines/elfe-rodeuse/index.html", "img": "img/elfe-rodeuse.webp"}, "f:stoik": {"nom": "Stoïk", "prix": 13, "socles": ["25 mm"], "url": "figurines/stoik/index.html", "img": "img/stoik.webp"}, "f:troll": {"nom": "Troll", "prix": 15, "socles": ["50 mm"], "url": "figurines/troll/index.html", "img": "img/troll.webp"}, "f:ancien-sylvain": {"nom": "Ancien sylvain", "prix": 25, "socles": ["75 mm"], "url": "figurines/ancien-sylvain/index.html", "img": "img/ancien-sylvain.webp"}, "f:barde-halfelin": {"nom": "Barde halfelin", "prix": 10, "socles": ["25 mm"], "url": "figurines/barde-halfelin/index.html", "img": "img/barde-halfelin.webp"}, "f:goule": {"nom": "Goule", "prix": 10, "socles": ["25 mm"], "url": "figurines/goule/index.html", "img": "img/goule.webp"}, "f:loup-garou": {"nom": "Loup-garou", "prix": 15, "socles": ["50 mm"], "url": "figurines/loup-garou/index.html", "img": "img/loup-garou.webp"}, "f:necromancienne": {"nom": "Nécromancienne", "prix": 10, "socles": ["25 mm"], "url": "figurines/necromancienne/index.html", "img": "img/necromancienne.webp"}, "f:ogre": {"nom": "Ogre", "prix": 15, "socles": ["50 mm"], "url": "figurines/ogre/index.html", "img": "img/ogre.webp"}, "f:orc-barbare": {"nom": "Orc barbare", "prix": 10, "socles": ["25 mm"], "url": "figurines/orc-barbare/index.html", "img": "img/orc-barbare.webp"}, "f:squelette": {"nom": "Squelette", "prix": 10, "socles": ["25 mm"], "url": "figurines/squelette/index.html", "img": "img/squelette.webp"}, "f:magicien-humain": {"nom": "Magicien humain", "prix": 8, "socles": ["25 mm"], "url": "figurines/magicien-humain/index.html", "img": "img/magicien-humain.webp"}, "f:paladin-humain": {"nom": "Paladin humain", "prix": 8, "socles": ["25 mm"], "url": "figurines/paladin-humain/index.html", "img": "img/paladin-humain.webp"}, "p:starter-pack-1": {"nom": "Starter pack 1", "prix": 25, "socles": ["25 mm", "25 mm", "25 mm", "25 mm", "25 mm"], "url": "packs/starter-pack-1/index.html", "img": "", "pack": true}, "p:starter-pack-2": {"nom": "Starter pack 2", "prix": 25, "socles": ["25 mm", "25 mm", "25 mm", "25 mm", "25 mm"], "url": "packs/starter-pack-2/index.html", "img": "", "pack": true}};
+const LIV={"note": "Envoi en petit carton. Tarifs Mondial Relay et Colissimo 2026, depuis la France métropolitaine. Poids estimés, carton et calage compris.", "poids_g": {"emballage": 80, "25 mm": 20, "50 mm": 70, "75 mm": 180}, "options": [{"nom": "Mondial Relay — point relais", "detail": "En point relais ou locker, 3 à 5 jours ouvrés.", "grille": [[500, 4.15], [1000, 5.99], [2000, 7.99]]}, {"nom": "Colissimo — domicile", "detail": "Livré chez vous, 48 h en général.", "grille": [[250, 5.49], [500, 7.59], [1000, 9.59]]}, {"nom": "Remise en main propre", "detail": "En Aveyron ou sur un salon, sur rendez-vous.", "grille": [[100000, 0]]}], "offerte_des": 35, "offerte_sur": "Mondial Relay"};
+const CFG={"email": "embercastminis@gmail.com", "nom": "EmbercastMinis", "mr": ""};
+const REL='../';
+const MONT={separe:'en 2 pièces (socle séparé)',assemble:'assemblée (monobloc)'};
+const $=id=>document.getElementById(id);
+const eur=x=>x.toFixed(2).replace('.',',')+' €';
+let livChoix=null;
+function articles(){return ECMPanier.lire().filter(i=>CAT[i.id]);}
+function poids(p){return LIV.poids_g.emballage+p.reduce((s,i)=>s+i.q*CAT[i.id].socles.reduce((t,k)=>t+(LIV.poids_g[k]??LIV.poids_g['75 mm']),0),0);}
+function nbFigs(p){return p.reduce((s,i)=>s+i.q*CAT[i.id].socles.length,0);}
+function totalArt(p){return p.reduce((s,i)=>s+CAT[i.id].prix*i.q,0);}
+function offerte(p,o){return !!(LIV.offerte_des&&totalArt(p)>=LIV.offerte_des&&LIV.offerte_sur&&o.nom.includes(LIV.offerte_sur));}
+function optionsLiv(p){
+  const g=poids(p);
+  return LIV.options.map((o,k)=>{const b=o.grille.find(x=>g<=x[0]);let px=p.length&&b?b[1]:null;const off=px!==null&&px>0&&offerte(p,o);if(off)px=0;return {k,o,p:px,off};});
+}
+function estMR(o){return /mondial/i.test(o.nom);}
+function estDomicile(o){return /domicile/i.test(o.nom);}
+function rendre(){
+  const p=articles();
+  const box=$('articles');box.textContent='';
+  $('vide').hidden=p.length>0;$('suite').hidden=!p.length;$('recap').hidden=!p.length;
+  for(const it of p){
+    const c=CAT[it.id];
+    const l=document.createElement('div');l.className='ligne';
+    const v=document.createElement('div');v.className='vig';
+    if(c.img){const im=document.createElement('img');im.src=REL+c.img;im.alt='';v.append(im);}else v.textContent=c.nom[0];
+    const mid=document.createElement('div');
+    const a=document.createElement('a');a.className='nom';a.href=REL+c.url;a.textContent=c.nom;
+    const s=document.createElement('span');s.className='sous';s.textContent=eur(c.prix)+(c.pack?' le pack de '+c.socles.length:' la figurine');
+    const sel=document.createElement('select');sel.setAttribute('aria-label','Montage de '+c.nom);
+    for(const [k,t] of Object.entries(MONT)){const o=document.createElement('option');o.value=k;o.textContent=k==='separe'?'En 2 pièces':'Assemblée';o.selected=it.o===k;sel.append(o);}
+    sel.addEventListener('change',()=>{const all=ECMPanier.lire();const x=all.find(i=>i.id===it.id&&i.o===it.o);const y=all.find(i=>i.id===it.id&&i.o===sel.value);
+      if(x){if(y&&y!==x){y.q=Math.min(99,y.q+x.q);all.splice(all.indexOf(x),1);}else x.o=sel.value;}ECMPanier.ecrire(all);rendre();});
+    const q=document.createElement('div');q.className='qte';
+    const moins=document.createElement('button');moins.type='button';moins.textContent='−';moins.setAttribute('aria-label','Retirer un '+c.nom);
+    const n=document.createElement('output');n.textContent=it.q;
+    const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Ajouter un '+c.nom);
+    const sup=document.createElement('button');sup.type='button';sup.className='suppr';sup.textContent='Retirer';sup.setAttribute('aria-label','Retirer '+c.nom+' du panier');
+    const chg=d=>{const all=ECMPanier.lire();const x=all.find(i=>i.id===it.id&&i.o===it.o);if(!x)return;x.q+=d;if(x.q<=0)all.splice(all.indexOf(x),1);else x.q=Math.min(99,x.q);ECMPanier.ecrire(all);rendre();};
+    moins.addEventListener('click',()=>chg(-1));plus.addEventListener('click',()=>chg(1));sup.addEventListener('click',()=>chg(-999));
+    q.append(moins,n,plus,sup);
+    mid.append(a,s,sel,q);
+    const px=document.createElement('div');px.className='px';px.textContent=eur(c.prix*it.q);
+    l.append(v,mid,px);box.append(l);
+  }
+  const opts=optionsLiv(p);
+  if(livChoix===null||!opts[livChoix]||opts[livChoix].p===null){const ok=opts.filter(x=>x.p!==null);const best=ok.filter(x=>x.off)[0]||ok.filter(x=>x.p>0).sort((a,b)=>a.p-b.p)[0]||ok[0];livChoix=best?best.k:null;}
+  const lb=$('livs');lb.textContent='';
+  for(const x of opts){
+    const lab=document.createElement('label');lab.className='liv'+(x.p===null?' off':'');
+    const r=document.createElement('input');r.type='radio';r.name='liv';r.value=x.k;r.disabled=x.p===null;r.checked=x.k===livChoix;
+    r.addEventListener('change',()=>{livChoix=x.k;rendre();});
+    const t=document.createElement('strong');t.textContent=x.o.nom;
+    const pr=document.createElement('span');pr.className='p';pr.textContent=x.p===null?'—':(x.off?'Offerte':(x.p===0?'Gratuit':eur(x.p)));
+    const d=document.createElement('span');d.className='d';d.textContent=x.p===null&&p.length?'Non disponible pour ce poids. '+x.o.detail:x.o.detail;
+    lab.append(r,t,pr,d);lb.append(lab);
+  }
+  const g=poids(p);$('poids').textContent=p.length?(nbFigs(p)+' figurine'+(nbFigs(p)>1?'s':'')+', colis estimé à '+g+' g (petit carton et calage compris).'):'';
+  const ch=livChoix!==null?opts[livChoix]:null;
+  const mr=ch&&estMR(ch.o);$('mr').hidden=!mr;if(mr)chargerWidget();
+  const dom=ch&&estDomicile(ch.o);$('l-adr').hidden=!dom;
+  const totArt=p.reduce((s,i)=>s+CAT[i.id].prix*i.q,0);
+  $('r-art').textContent=eur(totArt);
+  $('r-liv').textContent=ch?(ch.off?'Offerte':(ch.p===0?'Gratuit':eur(ch.p))):'—';
+  const reste=LIV.offerte_des?LIV.offerte_des-totArt:0;
+  $('seuil').hidden=!LIV.offerte_des||!p.length;
+  $('seuil').textContent=reste>0?('Plus que '+eur(reste)+' d’achat pour la livraison offerte en point relais.'):'Livraison offerte en point relais : seuil de '+LIV.offerte_des+' € atteint.';
+  $('r-tot').textContent=eur(totArt+(ch&&ch.p?ch.p:0));
+}
+let widgetCharge=false;
+function chargerWidget(){
+  if(widgetCharge||!CFG.mr)return;widgetCharge=true;
+  $('mr-aide').textContent='Cherchez votre code postal sur la carte puis cliquez sur le point relais de votre choix.';
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(css);
+  const js=(src,cb)=>{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=()=>{$('mr-aide').textContent='La carte Mondial Relay ne s\'est pas chargée : indiquez le point relais à la main.';};document.head.append(s);};
+  js('https://code.jquery.com/jquery-3.7.1.min.js',()=>js('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',()=>js('https://widget.mondialrelay.com/parcelshop-picker/jquery.plugin.mondialrelay.parcelshoppicker.min.js',()=>{
+    window.jQuery('#Zone_Widget').MR_ParcelShopPicker({Brand:CFG.mr,Country:'FR',PostCode:($('c-cp').value.match(/\d{5}/)||[''])[0],ColLivMod:'24R',NbResults:'7',Responsive:true,ShowResultsOnMap:true,EnableLeaflet:true,
+      OnParcelShopSelected:d=>{$('mr-pt').value=[d.ID,d.Nom,d.Adresse1,d.CP,d.Ville].filter(Boolean).join(' – ');}});
+  })));
+}
+function texte(){
+  const p=articles();const opts=optionsLiv(p);const ch=livChoix!==null?opts[livChoix]:null;
+  const totArt=p.reduce((s,i)=>s+CAT[i.id].prix*i.q,0);
+  const L=['Bonjour,','','Je souhaite commander :'];
+  for(const i of p){const c=CAT[i.id];L.push('- '+i.q+' × '+c.nom+(c.pack?' (pack de '+c.socles.length+')':'')+', '+MONT[i.o]+' : '+eur(c.prix*i.q));}
+  L.push('','Articles : '+eur(totArt));
+  if(ch){L.push('Livraison : '+ch.o.nom+' : '+(ch.off?'offerte':(ch.p===0?'gratuit':eur(ch.p))));
+    if(estMR(ch.o))L.push('Point relais : '+$('mr-pt').value.trim());}
+  L.push('Total : '+eur(totArt+(ch&&ch.p?ch.p:0)),'');
+  L.push('Nom : '+$('c-nom').value.trim());
+  if(ch&&estDomicile(ch.o))L.push('Adresse : '+$('c-adr').value.trim().replace(/\s*\n\s*/g,', '));
+  L.push('Code postal et ville : '+$('c-cp').value.trim());
+  if($('c-tel').value.trim())L.push('Téléphone : '+$('c-tel').value.trim());
+  if($('c-msg').value.trim())L.push('','Message : '+$('c-msg').value.trim());
+  L.push('','Merci de m\'envoyer la facture avec le lien de paiement.');
+  return L.join('\n');
+}
+function verifier(){
+  const p=articles();const opts=optionsLiv(p);const ch=livChoix!==null?opts[livChoix]:null;const err=[];
+  if(!p.length)err.push('Le panier est vide.');
+  if(!ch)err.push('Choisissez un mode de livraison.');
+  if(!$('c-nom').value.trim())err.push('Indiquez votre nom.');
+  if(!$('c-cp').value.trim())err.push('Indiquez votre code postal et votre ville.');
+  if(ch&&estMR(ch.o)&&!$('mr-pt').value.trim())err.push('Indiquez le point relais choisi.');
+  if(ch&&estDomicile(ch.o)&&!$('c-adr').value.trim())err.push('Indiquez l\'adresse de livraison.');
+  $('err').hidden=!err.length;$('err').textContent=err.join(' ');
+  return !err.length;
+}
+$('envoyer').addEventListener('click',()=>{
+  if(!verifier())return;
+  location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Commande '+CFG.nom+' – '+$('c-nom').value.trim())+'&body='+encodeURIComponent(texte());
+});
+$('copier').addEventListener('click',async ev=>{
+  if(!verifier())return;
+  try{await navigator.clipboard.writeText(texte());ev.target.textContent='Récapitulatif copié';}catch(_){ev.target.textContent='Copie impossible';}
+});
+$('vider').addEventListener('click',()=>{ECMPanier.ecrire([]);rendre();});
+document.querySelectorAll('.champs input,.champs textarea').forEach(i=>i.addEventListener('input',()=>{$('err').hidden=true;}));
+window.addEventListener('storage',rendre);
+rendre();
+});
+</script>
+</body></html>

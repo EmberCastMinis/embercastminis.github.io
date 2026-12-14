@@ -7,12 +7,24 @@
 <meta property="og:title" content="EmbercastMinis — Figurines résine pour vos tables de jeu"><meta property="og:description" content="Figurines originales en résine pour D&amp;D et jeux de plateau : socles aux tailles standard, poses dynamiques, packs à thème et sur-mesure.">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="assets/style.css">
+<script src="assets/panier.js" defer></script>
+<style>.nav-panier{font-weight:800;color:var(--ember2)!important;white-space:nowrap}
+.ajout{margin-top:22px;display:grid;gap:14px}
+.ajout fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0;display:grid;gap:8px}
+.ajout legend{font-weight:800;padding:0 6px}
+.ajout fieldset label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.ajout input[type=radio]{width:20px;height:20px;accent-color:#c81e14}
+.ajout .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ajout .row label{display:flex;gap:10px;align-items:center;font-weight:700}
+.ajout input[type=number]{width:76px;min-height:46px;font:inherit;font-size:16px;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.ajoute{margin:0;font-weight:700;color:var(--ember2)}</style>
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="index.html"><img src="assets/logo.png" alt="EmbercastMinis" width="164" height="40"></a>
 <nav aria-label="Principale"><a href="index.html#catalogue">Catalogue</a><a href="index.html#packs">Packs</a>
 <a href="index.html#tarifs">Tarifs</a><a href="index.html#sur-mesure">Sur-mesure</a><a href="index.html#realisations">Réalisations</a>
-<a href="index.html#livraison">Livraison</a><a href="index.html#acheter">Où acheter</a><a href="index.html#contact">Contact</a></nav>
+<a href="index.html#livraison">Livraison</a><a href="index.html#acheter">Où acheter</a><a href="index.html#contact">Contact</a>
+<a class="nav-panier" href="panier/index.html">Panier<span data-nb-panier></span></a></nav>
 </div></header>
 <style>
 .hero{background:radial-gradient(ellipse at 75% 60%,var(--glow),transparent 60%),var(--bg);padding:clamp(40px,6vw,80px) 0}
@@ -229,7 +241,7 @@ background:radial-gradient(circle at 90% 10%,hsl(var(--h) 70% 50% / .35),transpa
 <section id="tarifs"><div class="wrap">
 <h2>Tarifs</h2>
 <div class="tarifs"><div class="tarif"><span class="p">8 €</span><h3>Simple</h3><p>Taille moyenne ou plus petite, sculpture épurée.</p></div><div class="tarif"><span class="p">10 €</span><h3>Détaillée</h3><p>Taille moyenne ou plus petite, détails fins et décor riche.</p></div><div class="tarif"><span class="p">13 €</span><h3>Grosse simple</h3><p>Grande taille (socle 50 mm), sculpture épurée.</p></div><div class="tarif"><span class="p">15 €</span><h3>Grosse détaillée</h3><p>Grande taille (socle 50 mm), détails fins et décor riche.</p></div><div class="tarif"><span class="p">23 €</span><h3>Très grosse simple</h3><p>Très grande taille (socle 75 mm), sculpture épurée.</p></div><div class="tarif"><span class="p">25 €</span><h3>Très grosse détaillée</h3><p>Très grande taille (socle 75 mm), détails fins et décor riche.</p></div></div>
-<p class="meta" style="margin-top:20px">Frais de port en plus, dès 4,15 € : <a href="#livraison">voir les tarifs d'envoi</a>. Prix TTC par figurine, socle compris, vendue brute (non peinte). TVA non applicable, art. 293 B du CGI. Starter packs : 25 € les 5 figurines, ou 8 € la figurine à l’unité. Sur-mesure sur devis.</p>
+<p class="meta" style="margin-top:20px">Frais de port en plus, dès 4,15 € : <a href="#livraison">voir les tarifs d'envoi</a>. Livraison offerte en point relais dès 35 € d'achat. Prix TTC par figurine, socle compris, vendue brute (non peinte). TVA non applicable, art. 293 B du CGI. Starter packs : 25 € les 5 figurines, ou 8 € la figurine à l’unité. Sur-mesure sur devis.</p>
 </div></section>
 
 <style>
@@ -315,7 +327,7 @@ background:radial-gradient(circle at 90% 10%,hsl(var(--h) 70% 50% / .35),transpa
 </style>
 <section id="livraison"><div class="wrap">
 <h2>Frais de port</h2>
-<p class="meta" style="margin-bottom:24px">Indiquez ce que vous commandez : le tableau affiche le prix de chaque mode d'envoi. Les frais de port s'ajoutent au prix des figurines.</p>
+<p class="meta" style="margin-bottom:24px">Indiquez ce que vous commandez : le tableau affiche le prix de chaque mode d'envoi. Les frais de port s'ajoutent au prix des figurines. <strong>Livraison offerte en point relais dès 35 € d'achat.</strong></p>
 <div class="grid2">
 <div class="calc">
 <label>Figurines socle 25 mm <input id="n25" type="number" min="0" max="50" value="1" inputmode="numeric"></label>
@@ -329,7 +341,7 @@ background:radial-gradient(circle at 90% 10%,hsl(var(--h) 70% 50% / .35),transpa
 <p class="meta" style="font-size:13.5px;margin-top:18px">Envoi en petit carton. Tarifs Mondial Relay et Colissimo 2026, depuis la France métropolitaine. Poids estimés, carton et calage compris.</p>
 </div></section>
 
-<section id="acheter"><div class="wrap"><h2>Où acheter</h2><div class="lieux"><div class="lieu"><h3>En boutique</h3><p>Une boutique partenaire en Aveyron propose les figurines au même prix, socle monobloc prêt à peindre.</p></div><div class="lieu"><h3>En direct</h3><p>Écrivez-moi pour une commande, un pack complet ou une remise en main propre lors d'un salon.</p><a class="btn ghost" href="#contact">Me contacter</a></div></div></div></section>
+<section id="acheter"><div class="wrap"><h2>Où acheter</h2><div class="lieux"><div class="lieu"><h3>En boutique</h3><p>Une boutique partenaire en Aveyron propose les figurines au même prix, socle monobloc prêt à peindre.</p></div><div class="lieu"><h3>Sur ce site</h3><p>Ajoutez figurines et packs au panier, choisissez la livraison, puis envoyez la commande en un e-mail. Vous recevez la facture et le lien de paiement en retour.</p><a class="btn" href="panier/index.html">Voir le panier</a></div></div></div></section>
 
 <style>
 #contact{background:var(--bg2)}
@@ -372,7 +384,7 @@ document.getElementById('copy').addEventListener('click',async e=>{
   catch(_){e.target.textContent='Copie impossible';}
 });
 apply();
-const LIV={"note": "Envoi en petit carton. Tarifs Mondial Relay et Colissimo 2026, depuis la France métropolitaine. Poids estimés, carton et calage compris.", "poids_g": {"emballage": 80, "25 mm": 20, "50 mm": 70, "75 mm": 180}, "options": [{"nom": "Mondial Relay — point relais", "detail": "En point relais ou locker, 3 à 5 jours ouvrés.", "grille": [[500, 4.15], [1000, 5.99], [2000, 7.99]]}, {"nom": "Colissimo — domicile", "detail": "Livré chez vous, 48 h en général.", "grille": [[250, 5.49], [500, 7.59], [1000, 9.59]]}, {"nom": "Remise en main propre", "detail": "En Aveyron ou sur un salon, sur rendez-vous.", "grille": [[100000, 0]]}], "offerte_des": null};
+const LIV={"note": "Envoi en petit carton. Tarifs Mondial Relay et Colissimo 2026, depuis la France métropolitaine. Poids estimés, carton et calage compris.", "poids_g": {"emballage": 80, "25 mm": 20, "50 mm": 70, "75 mm": 180}, "options": [{"nom": "Mondial Relay — point relais", "detail": "En point relais ou locker, 3 à 5 jours ouvrés.", "grille": [[500, 4.15], [1000, 5.99], [2000, 7.99]]}, {"nom": "Colissimo — domicile", "detail": "Livré chez vous, 48 h en général.", "grille": [[250, 5.49], [500, 7.59], [1000, 9.59]]}, {"nom": "Remise en main propre", "detail": "En Aveyron ou sur un salon, sur rendez-vous.", "grille": [[100000, 0]]}], "offerte_des": 35, "offerte_sur": "Mondial Relay"};
 const nb=id=>Math.max(0,parseInt(document.getElementById(id).value)||0);
 function calc(){
   const c={"25 mm":nb('n25'),"50 mm":nb('n50'),"75 mm":nb('n75')};

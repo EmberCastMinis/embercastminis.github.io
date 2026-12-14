@@ -2,7 +2,7 @@
 """Génère le site vitrine EmbercastMinis à partir de data/figurines.json.
 
 Usage :  python build.py
-Produit : index.html, figurines/<slug>/index.html, mentions-legales.html,
+Produit : index.html, figurines/<slug>/index.html, panier/index.html, mentions-legales.html,
           qr/<slug>.png, qr/planche.html, sitemap.xml, .nojekyll
 Dépendance : pip install qrcode[pil]
 """
@@ -57,6 +57,12 @@ def eur(x):
     return ("%.2f" % x).replace(".", ",") + " €"
 
 
+def offerte_txt():
+    """Phrase sur la livraison offerte, vide si aucun seuil."""
+    o = LIV.get("offerte_des")
+    return f"Livraison offerte en point relais dès {o} € d'achat." if o else ""
+
+
 def livraison_des():
     """Lowest paid shipping price, for the 'livraison dès' line."""
     px = [g[1] for o in LIV.get("options", []) for g in o["grille"][:1] if g[1] > 0]
@@ -106,6 +112,20 @@ def card(f, rel):
   <span class="price">{e(prix_txt(f))}</span></div></a>'''
 
 
+def form_ajout(id_, rel, pack=False):
+    """Choix du montage + quantité + bouton Ajouter au panier (même prix pour les deux montages)."""
+    quoi = "Figurines" if pack else "Figurine"
+    return f'''<form class="ajout" data-id="{e(id_)}">
+<fieldset><legend>Montage</legend>
+<label><input type="radio" name="opt" value="separe" checked> En 2 pièces : socle séparé, pour peindre plus facilement</label>
+<label><input type="radio" name="opt" value="assemble"> Assemblée : {quoi.lower()} et socle d'une seule pièce</label>
+</fieldset>
+<div class="row"><label>Quantité <input name="q" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+<button class="btn" type="submit">Ajouter au panier</button></div>
+<p class="ajoute" hidden role="status">Ajouté au panier. <a href="{rel}panier/index.html">Voir le panier →</a></p>
+</form>'''
+
+
 def head(title, desc, rel, extra=""):
     return f'''<!DOCTYPE html>
 <html lang="fr"><head><meta charset="utf-8">
@@ -116,12 +136,24 @@ def head(title, desc, rel, extra=""):
 <meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="icon" href="{rel}assets/favicon.png">
 {FONTS}<link rel="stylesheet" href="{rel}assets/style.css">{extra}
+<script src="{rel}assets/panier.js" defer></script>
+<style>.nav-panier{{font-weight:800;color:var(--ember2)!important;white-space:nowrap}}
+.ajout{{margin-top:22px;display:grid;gap:14px}}
+.ajout fieldset{{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0;display:grid;gap:8px}}
+.ajout legend{{font-weight:800;padding:0 6px}}
+.ajout fieldset label{{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}}
+.ajout input[type=radio]{{width:20px;height:20px;accent-color:#c81e14}}
+.ajout .row{{display:flex;gap:12px;flex-wrap:wrap;align-items:center}}
+.ajout .row label{{display:flex;gap:10px;align-items:center;font-weight:700}}
+.ajout input[type=number]{{width:76px;min-height:46px;font:inherit;font-size:16px;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}}
+.ajoute{{margin:0;font-weight:700;color:var(--ember2)}}</style>
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="{rel}index.html"><img src="{rel}assets/logo.png" alt="{e(S["nom"])}" width="164" height="40"></a>
 <nav aria-label="Principale"><a href="{rel}index.html#catalogue">Catalogue</a><a href="{rel}index.html#packs">Packs</a>
 <a href="{rel}index.html#tarifs">Tarifs</a><a href="{rel}index.html#sur-mesure">Sur-mesure</a><a href="{rel}index.html#realisations">Réalisations</a>
-<a href="{rel}index.html#livraison">Livraison</a><a href="{rel}index.html#acheter">Où acheter</a><a href="{rel}index.html#contact">Contact</a></nav>
+<a href="{rel}index.html#livraison">Livraison</a><a href="{rel}index.html#acheter">Où acheter</a><a href="{rel}index.html#contact">Contact</a>
+<a class="nav-panier" href="{rel}panier/index.html">Panier<span data-nb-panier></span></a></nav>
 </div></header>'''
 
 
@@ -165,7 +197,7 @@ def build_index():
         lieux.append('<div class="lieu"><h3>En boutique</h3><p>Une boutique partenaire en Aveyron propose les figurines au même prix, socle monobloc prêt à peindre.</p></div>')
     if S.get("etsy"):
         lieux.append(f'<div class="lieu"><h3>Sur Etsy</h3><p>Tout le catalogue, livré chez vous, socle séparé ou monobloc au choix.</p><a class="btn" href="{e(S["etsy"])}">Ouvrir la boutique Etsy</a></div>')
-    lieux.append(f'<div class="lieu"><h3>En direct</h3><p>Écrivez-moi pour une commande, un pack complet ou une remise en main propre lors d\'un salon.</p><a class="btn ghost" href="#contact">Me contacter</a></div>')
+    lieux.append('<div class="lieu"><h3>Sur ce site</h3><p>Ajoutez figurines et packs au panier, choisissez la livraison, puis envoyez la commande en un e-mail. Vous recevez la facture et le lien de paiement en retour.</p><a class="btn" href="panier/index.html">Voir le panier</a></div>')
 
     html = head(f'{S["nom"]} — {S["slogan_court"]}',
                 "Figurines originales en résine pour D&D et jeux de plateau : socles aux tailles standard, poses dynamiques, packs à thème et sur-mesure.", "")
@@ -247,7 +279,7 @@ background:radial-gradient(circle at 90% 10%,hsl(var(--h) 70% 50% / .35),transpa
 <section id="tarifs"><div class="wrap">
 <h2>Tarifs</h2>
 <div class="tarifs">{tarifs}</div>
-<p class="meta" style="margin-top:20px">Frais de port en plus, dès {livraison_des()} : <a href="#livraison">voir les tarifs d'envoi</a>. Prix TTC par figurine, socle compris, vendue brute (non peinte). TVA non applicable, art. 293 B du CGI. Starter packs : 25 € les 5 figurines, ou 8 € la figurine à l’unité. Sur-mesure sur devis.</p>
+<p class="meta" style="margin-top:20px">Frais de port en plus, dès {livraison_des()} : <a href="#livraison">voir les tarifs d'envoi</a>. {offerte_txt()} Prix TTC par figurine, socle compris, vendue brute (non peinte). TVA non applicable, art. 293 B du CGI. Starter packs : 25 € les 5 figurines, ou 8 € la figurine à l’unité. Sur-mesure sur devis.</p>
 </div></section>
 
 <style>
@@ -297,7 +329,7 @@ background:radial-gradient(circle at 90% 10%,hsl(var(--h) 70% 50% / .35),transpa
 </style>
 <section id="livraison"><div class="wrap">
 <h2>Frais de port</h2>
-<p class="meta" style="margin-bottom:24px">Indiquez ce que vous commandez : le tableau affiche le prix de chaque mode d'envoi. Les frais de port s'ajoutent au prix des figurines.</p>
+<p class="meta" style="margin-bottom:24px">Indiquez ce que vous commandez : le tableau affiche le prix de chaque mode d'envoi. Les frais de port s'ajoutent au prix des figurines. <strong>{offerte_txt()}</strong></p>
 <div class="grid2">
 <div class="calc">
 <label>Figurines socle 25 mm <input id="n25" type="number" min="0" max="50" value="1" inputmode="numeric"></label>
@@ -390,9 +422,9 @@ def build_figurine(f):
     if f.get("variante_geante") and i + 1 < len(ORDRE_TAILLES):
         tg = T[ORDRE_TAILLES[i + 1]]
         geant = f'<tr><th>Version géante</th><td>Disponible : taille {e(tg["label"].lower())}, socle {e(tg["socle"])}</td></tr>'
-    commander = (f'<a class="btn" href="{e(S["etsy"])}">Commander sur Etsy</a>' if S.get("etsy") else "")
-    sujet = f'Commande : {f["nom"]}'
-    commander += f'<a class="btn{" ghost" if S.get("etsy") else ""}" href="mailto:{e(S["email"])}?subject={quote(sujet)}">Commander par e-mail</a>'
+    commander = form_ajout("f:" + f["slug"], rel)
+    if S.get("etsy"):
+        commander += f'<div class="acts"><a class="btn ghost" href="{e(S["etsy"])}">Aussi sur Etsy</a></div>'
     autres = [x for x in FIGS if x.get("pack") == f.get("pack") and x["slug"] != f["slug"]] if f.get("pack") else []
     autres_html = (f'<section class="more"><div class="wrap"><h2>Du même pack : {e(f["pack"])}</h2>'
                    f'<div class="grid">{"".join(card(x, rel) for x in autres)}</div></div></section>') if autres else ""
@@ -434,9 +466,9 @@ background:radial-gradient(circle at 50% 72%,hsl(var(--h) 70% 45% / .55),transpa
 <tr><th>Montage</th><td>Socle séparé (pour peindre) ou monobloc, au choix</td></tr>
 {geant}
 </table>
-<div class="acts">{commander}</div>
+{commander}
 {(f'<p class="note">Aussi dans le <a href="{rel}packs/{pslug(f["pack"])}/index.html">{e(f["pack"])}</a> : les {lot(f)["nb"]} figurines pour {lot(f)["prix"]} € au lieu de {lot(f)["nb"] * prix(f)} €.</p>') if lot(f) else ""}
-<p class="note">Frais de port dès {livraison_des()} (point relais), offerts en remise en main propre. <a href="{rel}index.html#livraison">Calculer les frais de port</a></p>
+<p class="note">Frais de port dès {livraison_des()} (point relais), offerts en remise en main propre. {offerte_txt()} <a href="{rel}index.html#livraison">Calculer les frais de port</a></p>
 <p class="note">Une envie de variante, d'une autre pose ou d'une arme différente ? <a href="{rel}index.html#sur-mesure">Le sur-mesure est sur devis.</a></p>
 </div></div></section>
 {autres_html}</main>
@@ -469,13 +501,243 @@ def build_pack(p, info):
 <p class="meta">{info["nb"]} figurines résine à peindre, socles 25 mm décorés jusqu'au bord, livrées en 2 pièces chacune.</p></div>
 <div><div class="offer"><span class="big">{info["prix"]} €</span><s>{unit} € à l'unité</s></div>
 <p class="meta" style="margin:6px 0 14px">TTC, TVA non applicable, art. 293 B du CGI. Figurines aussi vendues à l'unité (8 €). Frais de port en plus : <a href="{rel}index.html#livraison">calculer</a>.</p>
-<a class="btn" href="mailto:{e(S["email"])}?subject={quote(sujet)}">Commander le pack par e-mail</a></div>
+{form_ajout("p:" + pslug(p), rel, pack=True)}</div>
 </div></section>
 <section style="padding-top:30px"><div class="wrap"><h2 style="font-size:26px">Contenu du pack</h2>
 <div class="grid">{"".join(card(f, rel) for f in fs)}{attente}</div></div></section></main>
 {foot(rel)}</body></html>'''
     out = ROOT / "packs" / pslug(p)
     out.mkdir(parents=True, exist_ok=True)
+    (out / "index.html").write_text(html, encoding="utf-8")
+
+
+def build_panier():
+    """Page panier : récapitulatif, frais de port automatiques, livraison, envoi de la commande par un seul e-mail."""
+    rel = "../"
+    cat = {}
+    for f in FIGS:
+        cat["f:" + f["slug"]] = {"nom": f["nom"], "prix": prix(f), "socles": [T[f["taille"]]["socle"]],
+                                 "url": f'figurines/{f["slug"]}/index.html', "img": f.get("image", "")}
+    for p, info in PACKS.items():
+        fs = [f for f in FIGS if f.get("pack") == p]
+        socles = [T[f["taille"]]["socle"] for f in fs] + ["25 mm"] * len(info.get("a_venir", []))
+        cat["p:" + pslug(p)] = {"nom": p, "prix": info["prix"], "socles": socles,
+                                "url": f"packs/{pslug(p)}/index.html", "img": "", "pack": True}
+    mr_brand = S.get("mondial_relay_code", "").strip()
+    cfg = {"email": S["email"], "nom": S["nom"], "mr": mr_brand}
+    html = head(f'Panier — {S["nom"]}', "Votre panier EmbercastMinis : figurines, montage, livraison et envoi de la commande.", rel,
+                '<meta name="robots" content="noindex">')
+    html += f'''
+<style>
+.pan .wrap{{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(40px,6vw,80px)}}
+@media(max-width:860px){{.pan .wrap{{grid-template-columns:1fr}}}}
+.bloc{{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin-bottom:20px}}
+.bloc h2{{font-size:22px;margin-bottom:14px}}
+.ligne{{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}}
+.ligne:last-child{{border-bottom:0}}
+.ligne .vig{{width:64px;height:64px;border-radius:12px;overflow:hidden;background:var(--bg2);display:grid;place-items:center;font-family:Cinzel,serif;font-size:24px;color:var(--ember2)}}
+.ligne .vig img{{width:100%;height:100%;object-fit:cover}}
+.ligne a.nom{{font-weight:800;color:var(--ink);text-decoration:none}}.ligne a.nom:hover{{text-decoration:underline}}
+.ligne .sous{{display:block;font-size:14px;color:var(--soft)}}
+.ligne select{{min-height:40px;font:inherit;font-size:15px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:0 8px;margin-top:6px;max-width:100%}}
+.qte{{display:flex;align-items:center;gap:6px;margin-top:6px}}
+.qte button,.suppr{{min-width:40px;min-height:40px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}}
+.suppr{{padding:0 12px;font-weight:700;font-size:14px}}
+.qte output{{min-width:28px;text-align:center;font-weight:800}}
+.ligne .px{{font-weight:800;font-size:18px;text-align:right}}
+.livs{{display:grid;gap:10px}}
+.liv{{display:grid;grid-template-columns:24px minmax(0,1fr) auto;gap:4px 12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;cursor:pointer}}
+.liv input{{width:20px;height:20px;accent-color:#c81e14}}
+.liv .d{{grid-column:2/4;font-size:14px;color:var(--soft)}}
+.liv .p{{font-weight:800;color:var(--ember2)}}
+.liv.off{{opacity:.45;cursor:not-allowed}}
+.champs{{display:grid;gap:12px}}
+.champs label{{display:grid;gap:6px;font-weight:700}}
+.champs input,.champs textarea{{min-height:46px;font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px 12px}}
+.champs textarea{{min-height:90px}}
+.aide{{font-size:14px;color:var(--soft);font-weight:400;margin:0}}
+#Zone_Widget{{margin-top:8px}}
+.recap{{position:sticky;top:20px}}
+.recap dl{{display:grid;grid-template-columns:1fr auto;gap:8px 12px;margin:0 0 16px}}
+.recap dt{{color:var(--soft)}}.recap dd{{margin:0;font-weight:800;text-align:right}}
+.recap .tot{{font-family:Cinzel,serif;font-size:28px;color:var(--ember2)}}
+.recap .btn{{width:100%;justify-content:center;margin-top:10px}}
+.err{{color:var(--ember2);font-weight:700;margin:10px 0 0}}
+.seuil{{margin:0 0 12px;padding:10px 12px;border-radius:12px;background:var(--bg2);font-weight:700;font-size:15px}}
+.vide{{text-align:center;padding:30px 10px}}
+[hidden]{{display:none!important}}
+</style>
+<main><section class="pan" style="padding:0"><div class="wrap">
+<div>
+<h1>Votre panier</h1>
+<div class="bloc" id="bloc-articles"><div id="articles"></div>
+<div class="vide" id="vide" hidden><p>Votre panier est vide.</p><a class="btn" href="{rel}index.html#catalogue">Voir le catalogue</a></div></div>
+
+<div id="suite">
+<div class="bloc"><h2>Livraison</h2>
+<p class="aide" id="poids" style="margin-bottom:12px"></p>
+<div class="livs" id="livs" role="radiogroup" aria-label="Mode de livraison"></div>
+<div class="champs" id="mr" hidden style="margin-top:14px">
+<div id="Zone_Widget"></div>
+<label for="mr-pt">Point relais choisi
+<input id="mr-pt" autocomplete="off" placeholder="Nom, adresse ou numéro du point relais"></label>
+<p class="aide" id="mr-aide">Indiquez le point relais Mondial Relay le plus pratique pour vous (son nom et sa ville suffisent). Vous le trouvez sur le site de Mondial Relay, rubrique « trouver un point relais ».</p>
+</div>
+</div>
+
+<div class="bloc"><h2>Vos coordonnées</h2>
+<div class="champs">
+<label for="c-nom">Nom et prénom<input id="c-nom" autocomplete="name"></label>
+<label for="c-adr" id="l-adr">Adresse de livraison<textarea id="c-adr" autocomplete="street-address"></textarea></label>
+<label for="c-cp">Code postal et ville<input id="c-cp" autocomplete="postal-code"></label>
+<label for="c-tel">Téléphone (pour le transporteur)<input id="c-tel" type="tel" autocomplete="tel"></label>
+<label for="c-msg">Message (facultatif)<textarea id="c-msg" placeholder="Une précision, une date de remise en main propre…"></textarea></label>
+</div></div>
+</div>
+</div>
+
+<aside class="bloc recap" id="recap" aria-label="Récapitulatif">
+<h2>Récapitulatif</h2>
+<dl><dt>Articles</dt><dd id="r-art">0,00 €</dd><dt>Livraison</dt><dd id="r-liv">—</dd><dt>Total</dt><dd class="tot" id="r-tot">0,00 €</dd></dl>
+<p class="seuil" id="seuil" role="status" hidden></p>
+<p class="aide">TTC, TVA non applicable, art. 293 B du CGI.</p>
+<button class="btn" type="button" id="envoyer">Envoyer ma commande par e-mail</button>
+<button class="btn ghost" type="button" id="copier">Copier le récapitulatif</button>
+<p class="err" id="err" role="alert" hidden></p>
+<p class="aide" style="margin-top:14px">Votre messagerie s'ouvre avec la commande déjà rédigée : il ne reste qu'à l'envoyer. Si rien ne s'ouvre, copiez le récapitulatif et envoyez-le à <a href="mailto:{e(S["email"])}">{e(S["email"])}</a>. Vous recevez en retour la facture avec le lien de paiement. La commande part à réception du paiement.</p>
+<button class="btn ghost" type="button" id="vider" style="margin-top:6px">Vider le panier</button>
+</aside>
+</div></section></main>
+{foot(rel)}
+<script>
+document.addEventListener('DOMContentLoaded',()=>{{
+const CAT={json.dumps(cat, ensure_ascii=False)};
+const LIV={json.dumps(LIV, ensure_ascii=False)};
+const CFG={json.dumps(cfg, ensure_ascii=False)};
+const REL='{rel}';
+const MONT={{separe:'en 2 pièces (socle séparé)',assemble:'assemblée (monobloc)'}};
+const $=id=>document.getElementById(id);
+const eur=x=>x.toFixed(2).replace('.',',')+' €';
+let livChoix=null;
+function articles(){{return ECMPanier.lire().filter(i=>CAT[i.id]);}}
+function poids(p){{return LIV.poids_g.emballage+p.reduce((s,i)=>s+i.q*CAT[i.id].socles.reduce((t,k)=>t+(LIV.poids_g[k]??LIV.poids_g['75 mm']),0),0);}}
+function nbFigs(p){{return p.reduce((s,i)=>s+i.q*CAT[i.id].socles.length,0);}}
+function totalArt(p){{return p.reduce((s,i)=>s+CAT[i.id].prix*i.q,0);}}
+function offerte(p,o){{return !!(LIV.offerte_des&&totalArt(p)>=LIV.offerte_des&&LIV.offerte_sur&&o.nom.includes(LIV.offerte_sur));}}
+function optionsLiv(p){{
+  const g=poids(p);
+  return LIV.options.map((o,k)=>{{const b=o.grille.find(x=>g<=x[0]);let px=p.length&&b?b[1]:null;const off=px!==null&&px>0&&offerte(p,o);if(off)px=0;return {{k,o,p:px,off}};}});
+}}
+function estMR(o){{return /mondial/i.test(o.nom);}}
+function estDomicile(o){{return /domicile/i.test(o.nom);}}
+function rendre(){{
+  const p=articles();
+  const box=$('articles');box.textContent='';
+  $('vide').hidden=p.length>0;$('suite').hidden=!p.length;$('recap').hidden=!p.length;
+  for(const it of p){{
+    const c=CAT[it.id];
+    const l=document.createElement('div');l.className='ligne';
+    const v=document.createElement('div');v.className='vig';
+    if(c.img){{const im=document.createElement('img');im.src=REL+c.img;im.alt='';v.append(im);}}else v.textContent=c.nom[0];
+    const mid=document.createElement('div');
+    const a=document.createElement('a');a.className='nom';a.href=REL+c.url;a.textContent=c.nom;
+    const s=document.createElement('span');s.className='sous';s.textContent=eur(c.prix)+(c.pack?' le pack de '+c.socles.length:' la figurine');
+    const sel=document.createElement('select');sel.setAttribute('aria-label','Montage de '+c.nom);
+    for(const [k,t] of Object.entries(MONT)){{const o=document.createElement('option');o.value=k;o.textContent=k==='separe'?'En 2 pièces':'Assemblée';o.selected=it.o===k;sel.append(o);}}
+    sel.addEventListener('change',()=>{{const all=ECMPanier.lire();const x=all.find(i=>i.id===it.id&&i.o===it.o);const y=all.find(i=>i.id===it.id&&i.o===sel.value);
+      if(x){{if(y&&y!==x){{y.q=Math.min(99,y.q+x.q);all.splice(all.indexOf(x),1);}}else x.o=sel.value;}}ECMPanier.ecrire(all);rendre();}});
+    const q=document.createElement('div');q.className='qte';
+    const moins=document.createElement('button');moins.type='button';moins.textContent='−';moins.setAttribute('aria-label','Retirer un '+c.nom);
+    const n=document.createElement('output');n.textContent=it.q;
+    const plus=document.createElement('button');plus.type='button';plus.textContent='+';plus.setAttribute('aria-label','Ajouter un '+c.nom);
+    const sup=document.createElement('button');sup.type='button';sup.className='suppr';sup.textContent='Retirer';sup.setAttribute('aria-label','Retirer '+c.nom+' du panier');
+    const chg=d=>{{const all=ECMPanier.lire();const x=all.find(i=>i.id===it.id&&i.o===it.o);if(!x)return;x.q+=d;if(x.q<=0)all.splice(all.indexOf(x),1);else x.q=Math.min(99,x.q);ECMPanier.ecrire(all);rendre();}};
+    moins.addEventListener('click',()=>chg(-1));plus.addEventListener('click',()=>chg(1));sup.addEventListener('click',()=>chg(-999));
+    q.append(moins,n,plus,sup);
+    mid.append(a,s,sel,q);
+    const px=document.createElement('div');px.className='px';px.textContent=eur(c.prix*it.q);
+    l.append(v,mid,px);box.append(l);
+  }}
+  const opts=optionsLiv(p);
+  if(livChoix===null||!opts[livChoix]||opts[livChoix].p===null){{const ok=opts.filter(x=>x.p!==null);const best=ok.filter(x=>x.off)[0]||ok.filter(x=>x.p>0).sort((a,b)=>a.p-b.p)[0]||ok[0];livChoix=best?best.k:null;}}
+  const lb=$('livs');lb.textContent='';
+  for(const x of opts){{
+    const lab=document.createElement('label');lab.className='liv'+(x.p===null?' off':'');
+    const r=document.createElement('input');r.type='radio';r.name='liv';r.value=x.k;r.disabled=x.p===null;r.checked=x.k===livChoix;
+    r.addEventListener('change',()=>{{livChoix=x.k;rendre();}});
+    const t=document.createElement('strong');t.textContent=x.o.nom;
+    const pr=document.createElement('span');pr.className='p';pr.textContent=x.p===null?'—':(x.off?'Offerte':(x.p===0?'Gratuit':eur(x.p)));
+    const d=document.createElement('span');d.className='d';d.textContent=x.p===null&&p.length?'Non disponible pour ce poids. '+x.o.detail:x.o.detail;
+    lab.append(r,t,pr,d);lb.append(lab);
+  }}
+  const g=poids(p);$('poids').textContent=p.length?(nbFigs(p)+' figurine'+(nbFigs(p)>1?'s':'')+', colis estimé à '+g+' g (petit carton et calage compris).'):'';
+  const ch=livChoix!==null?opts[livChoix]:null;
+  const mr=ch&&estMR(ch.o);$('mr').hidden=!mr;if(mr)chargerWidget();
+  const dom=ch&&estDomicile(ch.o);$('l-adr').hidden=!dom;
+  const totArt=p.reduce((s,i)=>s+CAT[i.id].prix*i.q,0);
+  $('r-art').textContent=eur(totArt);
+  $('r-liv').textContent=ch?(ch.off?'Offerte':(ch.p===0?'Gratuit':eur(ch.p))):'—';
+  const reste=LIV.offerte_des?LIV.offerte_des-totArt:0;
+  $('seuil').hidden=!LIV.offerte_des||!p.length;
+  $('seuil').textContent=reste>0?('Plus que '+eur(reste)+' d’achat pour la livraison offerte en point relais.'):'Livraison offerte en point relais : seuil de '+LIV.offerte_des+' € atteint.';
+  $('r-tot').textContent=eur(totArt+(ch&&ch.p?ch.p:0));
+}}
+let widgetCharge=false;
+function chargerWidget(){{
+  if(widgetCharge||!CFG.mr)return;widgetCharge=true;
+  $('mr-aide').textContent='Cherchez votre code postal sur la carte puis cliquez sur le point relais de votre choix.';
+  const css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.append(css);
+  const js=(src,cb)=>{{const s=document.createElement('script');s.src=src;s.onload=cb;s.onerror=()=>{{$('mr-aide').textContent='La carte Mondial Relay ne s\\'est pas chargée : indiquez le point relais à la main.';}};document.head.append(s);}};
+  js('https://code.jquery.com/jquery-3.7.1.min.js',()=>js('https://unpkg.com/leaflet@1.9.4/dist/leaflet.js',()=>js('https://widget.mondialrelay.com/parcelshop-picker/jquery.plugin.mondialrelay.parcelshoppicker.min.js',()=>{{
+    window.jQuery('#Zone_Widget').MR_ParcelShopPicker({{Brand:CFG.mr,Country:'FR',PostCode:($('c-cp').value.match(/\\d{{5}}/)||[''])[0],ColLivMod:'24R',NbResults:'7',Responsive:true,ShowResultsOnMap:true,EnableLeaflet:true,
+      OnParcelShopSelected:d=>{{$('mr-pt').value=[d.ID,d.Nom,d.Adresse1,d.CP,d.Ville].filter(Boolean).join(' – ');}}}});
+  }})));
+}}
+function texte(){{
+  const p=articles();const opts=optionsLiv(p);const ch=livChoix!==null?opts[livChoix]:null;
+  const totArt=p.reduce((s,i)=>s+CAT[i.id].prix*i.q,0);
+  const L=['Bonjour,','','Je souhaite commander :'];
+  for(const i of p){{const c=CAT[i.id];L.push('- '+i.q+' × '+c.nom+(c.pack?' (pack de '+c.socles.length+')':'')+', '+MONT[i.o]+' : '+eur(c.prix*i.q));}}
+  L.push('','Articles : '+eur(totArt));
+  if(ch){{L.push('Livraison : '+ch.o.nom+' : '+(ch.off?'offerte':(ch.p===0?'gratuit':eur(ch.p))));
+    if(estMR(ch.o))L.push('Point relais : '+$('mr-pt').value.trim());}}
+  L.push('Total : '+eur(totArt+(ch&&ch.p?ch.p:0)),'');
+  L.push('Nom : '+$('c-nom').value.trim());
+  if(ch&&estDomicile(ch.o))L.push('Adresse : '+$('c-adr').value.trim().replace(/\\s*\\n\\s*/g,', '));
+  L.push('Code postal et ville : '+$('c-cp').value.trim());
+  if($('c-tel').value.trim())L.push('Téléphone : '+$('c-tel').value.trim());
+  if($('c-msg').value.trim())L.push('','Message : '+$('c-msg').value.trim());
+  L.push('','Merci de m\\'envoyer la facture avec le lien de paiement.');
+  return L.join('\\n');
+}}
+function verifier(){{
+  const p=articles();const opts=optionsLiv(p);const ch=livChoix!==null?opts[livChoix]:null;const err=[];
+  if(!p.length)err.push('Le panier est vide.');
+  if(!ch)err.push('Choisissez un mode de livraison.');
+  if(!$('c-nom').value.trim())err.push('Indiquez votre nom.');
+  if(!$('c-cp').value.trim())err.push('Indiquez votre code postal et votre ville.');
+  if(ch&&estMR(ch.o)&&!$('mr-pt').value.trim())err.push('Indiquez le point relais choisi.');
+  if(ch&&estDomicile(ch.o)&&!$('c-adr').value.trim())err.push('Indiquez l\\'adresse de livraison.');
+  $('err').hidden=!err.length;$('err').textContent=err.join(' ');
+  return !err.length;
+}}
+$('envoyer').addEventListener('click',()=>{{
+  if(!verifier())return;
+  location.href='mailto:'+CFG.email+'?subject='+encodeURIComponent('Commande '+CFG.nom+' – '+$('c-nom').value.trim())+'&body='+encodeURIComponent(texte());
+}});
+$('copier').addEventListener('click',async ev=>{{
+  if(!verifier())return;
+  try{{await navigator.clipboard.writeText(texte());ev.target.textContent='Récapitulatif copié';}}catch(_){{ev.target.textContent='Copie impossible';}}
+}});
+$('vider').addEventListener('click',()=>{{ECMPanier.ecrire([]);rendre();}});
+document.querySelectorAll('.champs input,.champs textarea').forEach(i=>i.addEventListener('input',()=>{{$('err').hidden=true;}}));
+window.addEventListener('storage',rendre);
+rendre();
+}});
+</script>
+</body></html>'''
+    out = ROOT / "panier"
+    out.mkdir(exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
 
 
@@ -491,7 +753,7 @@ TVA non applicable, art. 293 B du CGI.</p>
 <h2 style="font-size:22px;margin-top:30px">Propriété intellectuelle</h2>
 <p>Les modèles, images et vidéos présentés sur ce site sont des créations originales d'{e(S["nom"])}. Toute reproduction, y compris l'impression des modèles, est interdite sans autorisation.</p>
 <h2 style="font-size:22px;margin-top:30px">Données personnelles</h2>
-<p>Ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. Les e-mails reçus servent uniquement à répondre aux demandes et ne sont jamais transmis à des tiers.</p>
+<p>Ce site ne dépose aucun cookie de suivi et ne collecte aucune donnée. Le panier est gardé uniquement dans votre navigateur (stockage local) pour que vous le retrouviez d'une page à l'autre ; rien n'est envoyé au site. La commande part par un e-mail que vous envoyez vous-même. Les e-mails reçus servent uniquement à traiter les commandes et à répondre aux demandes, et ne sont jamais transmis à des tiers.</p>
 </div></section></main>{foot("")}</body></html>'''
     (ROOT / "mentions-legales.html").write_text(html, encoding="utf-8")
 
@@ -548,6 +810,7 @@ if __name__ == "__main__":
         shutil.rmtree(ROOT / "packs")
     for p, info in PACKS.items():
         build_pack(p, info)
+    build_panier()
     build_mentions()
     build_qr()
     build_sitemap()

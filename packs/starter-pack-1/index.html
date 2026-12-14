@@ -7,12 +7,24 @@
 <meta property="og:title" content="Starter pack 1 — EmbercastMinis"><meta property="og:description" content="Starter pack 1 : 5 figurines résine pour 25 €.">
 <link rel="icon" href="../../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css">
+<script src="../../assets/panier.js" defer></script>
+<style>.nav-panier{font-weight:800;color:var(--ember2)!important;white-space:nowrap}
+.ajout{margin-top:22px;display:grid;gap:14px}
+.ajout fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0;display:grid;gap:8px}
+.ajout legend{font-weight:800;padding:0 6px}
+.ajout fieldset label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.ajout input[type=radio]{width:20px;height:20px;accent-color:#c81e14}
+.ajout .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ajout .row label{display:flex;gap:10px;align-items:center;font-weight:700}
+.ajout input[type=number]{width:76px;min-height:46px;font:inherit;font-size:16px;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.ajoute{margin:0;font-weight:700;color:var(--ember2)}</style>
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="../../index.html"><img src="../../assets/logo.png" alt="EmbercastMinis" width="164" height="40"></a>
 <nav aria-label="Principale"><a href="../../index.html#catalogue">Catalogue</a><a href="../../index.html#packs">Packs</a>
 <a href="../../index.html#tarifs">Tarifs</a><a href="../../index.html#sur-mesure">Sur-mesure</a><a href="../../index.html#realisations">Réalisations</a>
-<a href="../../index.html#livraison">Livraison</a><a href="../../index.html#acheter">Où acheter</a><a href="../../index.html#contact">Contact</a></nav>
+<a href="../../index.html#livraison">Livraison</a><a href="../../index.html#acheter">Où acheter</a><a href="../../index.html#contact">Contact</a>
+<a class="nav-panier" href="../../panier/index.html">Panier<span data-nb-panier></span></a></nav>
 </div></header>
 <style>
 .ph-top{padding:clamp(32px,5vw,64px) 0 10px}
@@ -27,7 +39,15 @@
 <p class="meta">5 figurines résine à peindre, socles 25 mm décorés jusqu'au bord, livrées en 2 pièces chacune.</p></div>
 <div><div class="offer"><span class="big">25 €</span><s>40 € à l'unité</s></div>
 <p class="meta" style="margin:6px 0 14px">TTC, TVA non applicable, art. 293 B du CGI. Figurines aussi vendues à l'unité (8 €). Frais de port en plus : <a href="../../index.html#livraison">calculer</a>.</p>
-<a class="btn" href="mailto:embercastminis@gmail.com?subject=Commande%20%3A%20Starter%20pack%201">Commander le pack par e-mail</a></div>
+<form class="ajout" data-id="p:starter-pack-1">
+<fieldset><legend>Montage</legend>
+<label><input type="radio" name="opt" value="separe" checked> En 2 pièces : socle séparé, pour peindre plus facilement</label>
+<label><input type="radio" name="opt" value="assemble"> Assemblée : figurines et socle d'une seule pièce</label>
+</fieldset>
+<div class="row"><label>Quantité <input name="q" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+<button class="btn" type="submit">Ajouter au panier</button></div>
+<p class="ajoute" hidden role="status">Ajouté au panier. <a href="../../panier/index.html">Voir le panier →</a></p>
+</form></div>
 </div></section>
 <section style="padding-top:30px"><div class="wrap"><h2 style="font-size:26px">Contenu du pack</h2>
 <div class="grid"><a class="card" href="../../figurines/guerrier-nain/index.html"

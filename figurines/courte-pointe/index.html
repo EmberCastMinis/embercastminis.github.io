@@ -7,12 +7,24 @@
 <meta property="og:title" content="Courte-Pointe — EmbercastMinis"><meta property="og:description" content="Hauteur 28,6 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.">
 <link rel="icon" href="../../assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="../../assets/style.css"><link rel="canonical" href="https://embercastminis.github.io/figurines/courte-pointe/">
+<script src="../../assets/panier.js" defer></script>
+<style>.nav-panier{font-weight:800;color:var(--ember2)!important;white-space:nowrap}
+.ajout{margin-top:22px;display:grid;gap:14px}
+.ajout fieldset{border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:0;display:grid;gap:8px}
+.ajout legend{font-weight:800;padding:0 6px}
+.ajout fieldset label{display:flex;gap:10px;align-items:center;min-height:40px;cursor:pointer}
+.ajout input[type=radio]{width:20px;height:20px;accent-color:#c81e14}
+.ajout .row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.ajout .row label{display:flex;gap:10px;align-items:center;font-weight:700}
+.ajout input[type=number]{width:76px;min-height:46px;font:inherit;font-size:16px;text-align:center;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:10px}
+.ajoute{margin:0;font-weight:700;color:var(--ember2)}</style>
 </head><body>
 <header class="top"><div class="wrap">
 <a class="logo" href="../../index.html"><img src="../../assets/logo.png" alt="EmbercastMinis" width="164" height="40"></a>
 <nav aria-label="Principale"><a href="../../index.html#catalogue">Catalogue</a><a href="../../index.html#packs">Packs</a>
 <a href="../../index.html#tarifs">Tarifs</a><a href="../../index.html#sur-mesure">Sur-mesure</a><a href="../../index.html#realisations">Réalisations</a>
-<a href="../../index.html#livraison">Livraison</a><a href="../../index.html#acheter">Où acheter</a><a href="../../index.html#contact">Contact</a></nav>
+<a href="../../index.html#livraison">Livraison</a><a href="../../index.html#acheter">Où acheter</a><a href="../../index.html#contact">Contact</a>
+<a class="nav-panier" href="../../panier/index.html">Panier<span data-nb-panier></span></a></nav>
 </div></header>
 <style>
 .fig .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start;padding-top:clamp(24px,4vw,48px);padding-bottom:clamp(40px,6vw,80px)}
@@ -47,9 +59,17 @@ background:radial-gradient(circle at 50% 72%,hsl(var(--h) 70% 45% / .55),transpa
 <tr><th>Montage</th><td>Socle séparé (pour peindre) ou monobloc, au choix</td></tr>
 
 </table>
-<div class="acts"><a class="btn" href="mailto:embercastminis@gmail.com?subject=Commande%20%3A%20Courte-Pointe">Commander par e-mail</a></div>
+<form class="ajout" data-id="f:courte-pointe">
+<fieldset><legend>Montage</legend>
+<label><input type="radio" name="opt" value="separe" checked> En 2 pièces : socle séparé, pour peindre plus facilement</label>
+<label><input type="radio" name="opt" value="assemble"> Assemblée : figurine et socle d'une seule pièce</label>
+</fieldset>
+<div class="row"><label>Quantité <input name="q" type="number" min="1" max="99" value="1" inputmode="numeric"></label>
+<button class="btn" type="submit">Ajouter au panier</button></div>
+<p class="ajoute" hidden role="status">Ajouté au panier. <a href="../../panier/index.html">Voir le panier →</a></p>
+</form>
 
-<p class="note">Frais de port dès 4,15 € (point relais), offerts en remise en main propre. <a href="../../index.html#livraison">Calculer les frais de port</a></p>
+<p class="note">Frais de port dès 4,15 € (point relais), offerts en remise en main propre. Livraison offerte en point relais dès 35 € d'achat. <a href="../../index.html#livraison">Calculer les frais de port</a></p>
 <p class="note">Une envie de variante, d'une autre pose ou d'une arme différente ? <a href="../../index.html#sur-mesure">Le sur-mesure est sur devis.</a></p>
 </div></div></section>
 </main>
