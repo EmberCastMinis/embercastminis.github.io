@@ -171,20 +171,6 @@
       "prix": 13
     },
     {
-      "slug": "roublarde-halfeline",
-      "nom": "Roublarde halfeline",
-      "gamme": "detaillee",
-      "taille": "P",
-      "forme_socle": "rond",
-      "pack": "",
-      "description": "Hauteur 29,7 mm socle compris. Livrée en 2 pièces, non peinte : le personnage se peint à part puis se plante dans son socle décoré grâce aux ergots. Logo EmbercastMinis gravé sous le socle.",
-      "image": "img/roublarde-halfeline.webp",
-      "video": "videos/roublarde-halfeline.mp4",
-      "youtube": "",
-      "variante_geante": false,
-      "nouveau": false
-    },
-    {
       "slug": "shaman-gobelin",
       "nom": "Shaman gobelin",
       "gamme": "detaillee",
